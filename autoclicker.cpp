@@ -1,7 +1,7 @@
 // Автокликер для Minecraft (DLL) v3 - с диагностикой
 // Z   - включить/выключить (высокий писк = ВКЛ, низкий = ВЫКЛ)
 // END - выгрузить DLL
-// Лог пишется в %TEMP%\autoclicker_log.txt
+// Лог пишется в C:\Users\Public\autoclicker_log.txt
 //
 // Сборка (Visual Studio x64):
 //   cl /LD /O2 autoclicker.cpp user32.lib winmm.lib
@@ -189,9 +189,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID)
         g_module = (HMODULE)inst;
         DisableThreadLibraryCalls(inst);
         InitializeCriticalSection(&g_cs);
-        char tmp[MAX_PATH];
-        GetTempPathA(MAX_PATH, tmp);
-        snprintf(g_logPath, sizeof(g_logPath), "%sautoclicker_log.txt", tmp);
+        snprintf(g_logPath, sizeof(g_logPath), "C:\\Users\\Public\\autoclicker_log.txt");
         HANDLE t = CreateThread(NULL, 0, MainThread, NULL, 0, NULL);
         if (t) CloseHandle(t);
     }
